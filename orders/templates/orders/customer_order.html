@@ -2753,7 +2753,7 @@ textarea {
         </div>
         {% endif %}
         {% regroup menu_items by category as category_groups %}
-<div class="category-grid{% if shop.pk == 16 %} masuku-shop-grid{% endif %}{% if shop.pk == 25 %} skop-sundays-grid{% endif %}{% if shop.slug == "porangi-world" %} porang-world-grid{% endif %}{% if shop.slug == "vele-ns-catering" %} vele-catering-grid{% endif %}{% if shop.slug == "munchie-fellas" %} munchie-shop-grid{% endif %}{% if preview_mode and shop.pk == 20 and shop.name == "Mozeka & Sons Catering Services" %} mozeka-preview-grid{% endif %}">
+<div class="category-grid{% if shop.pk == 16 %} masuku-shop-grid{% endif %}{% if shop.pk == 25 %} skop-sundays-grid{% endif %}{% if shop.slug == "porangi-world" %} porang-world-grid{% endif %}{% if shop.slug == "vele-ns-catering" %} vele-catering-grid{% endif %}{% if shop.slug == "munchie-fellas" %} munchie-shop-grid{% endif %}{% if preview_mode and shop.pk == 20 and shop.name == "Mozeka & Sons Catering Services" %} mozeka-preview-grid{% endif %}{% if shop.slug == "ntimas-african-cuisine" %} ntimas-shop-grid{% endif %}">
 
             {% for group in category_groups %}
 
@@ -2785,6 +2785,10 @@ textarea {
                     <div class="naledi-menu-grid kodjyong-menu-grid">
                     {% elif shop.slug == "porangi-world" %}
                     <div class="porang-world-menu-grid">
+                    {% elif shop.slug == "ntimas-african-cuisine" %}
+                    <div class="ntimas-menu-grid">
+                    {% elif shop.slug == "pandora" %}
+                    <div class="pandora-menu-grid">
                     {% endif %}
 
                     {% for item in group.list %}
@@ -2945,7 +2949,7 @@ textarea {
 
                     {% endfor %}
 
-                    {% if shop.pk == 16 or shop.slug == "vele-ns-catering" or shop.slug == "munchie-fellas" or shop.pk == 5 or shop.pk == 20 or shop.pk == 25 %}
+                    {% if shop.pk == 16 or shop.slug == "vele-ns-catering" or shop.slug == "munchie-fellas" or shop.pk == 5 or shop.pk == 20 or shop.pk == 25 or shop.slug == "pandora" %}
                     </div>
                     {% endif %}
 
@@ -3642,6 +3646,186 @@ document.addEventListener("DOMContentLoaded", function () {
         min-height: 110px !important;
     }
 }
+
+
+/* PANDORA MENU LAYOUT */
+.category-grid:has(.pandora-menu-grid) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 24px !important;
+    width: 100%;
+}
+
+.category-grid:has(.pandora-menu-grid) > .category-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+}
+
+.pandora-menu-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 18px !important;
+    width: 100%;
+    min-width: 0;
+}
+
+.pandora-menu-grid .cart-menu-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 14px !important;
+    gap: 12px !important;
+}
+
+.pandora-menu-grid .menu-item-image {
+    width: 100% !important;
+    height: 190px !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.pandora-menu-grid .menu-item-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pandora-menu-grid .cart-menu-info {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.pandora-menu-grid .cart-menu-item form {
+    width: 100%;
+    margin-top: auto;
+}
+
+@media (max-width: 900px) {
+    .pandora-menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+
+    .pandora-menu-grid .menu-item-image {
+        height: 175px !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .category-grid:has(.pandora-menu-grid) > .category-card {
+        padding: 12px !important;
+    }
+
+    .pandora-menu-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    .pandora-menu-grid .menu-item-image {
+        height: 220px !important;
+    }
+}
+
+/* NTIMAS AFRICAN CUISINE MENU LAYOUT */
+.category-grid:has(.ntimas-menu-grid) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 24px !important;
+    width: 100%;
+}
+
+.category-grid:has(.ntimas-menu-grid) > .category-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+}
+
+.ntimas-menu-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 18px !important;
+    width: 100%;
+    min-width: 0;
+}
+
+.ntimas-menu-grid .cart-menu-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 14px !important;
+    gap: 12px !important;
+}
+
+.ntimas-menu-grid .menu-item-image {
+    width: 100% !important;
+    height: 190px !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.ntimas-menu-grid .menu-item-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ntimas-menu-grid .cart-menu-info {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ntimas-menu-grid .cart-menu-item form {
+    width: 100%;
+    margin-top: auto;
+}
+
+@media (max-width: 900px) {
+    .ntimas-menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+
+    .ntimas-menu-grid .menu-item-image {
+        height: 175px !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .category-grid:has(.ntimas-menu-grid) > .category-card {
+        padding: 12px !important;
+    }
+
+    .ntimas-menu-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    .ntimas-menu-grid .menu-item-image {
+        height: 220px !important;
+    }
+}
+/* END NTIMAS AFRICAN CUISINE MENU LAYOUT */
+
+/* END PANDORA MENU LAYOUT */
 
 </style>
 

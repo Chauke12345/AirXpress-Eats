@@ -94,7 +94,7 @@ class Command(BaseCommand):
                             "Pap, Samp or Dumpling."
                         ),
                         "pricing_type": "fixed",
-                        "price": Decimal("112.50"),
+                        "price": Decimal("90.00"),
                         "image": (
                             f"menu_items/ntimas_menu_images/{filename}"
                         ),
@@ -115,3 +115,4 @@ class Command(BaseCommand):
         self.stdout.write(
             f"Ntimas now has {MenuItem.objects.filter(shop=shop).count()} menu items."
         )
+
