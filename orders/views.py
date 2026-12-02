@@ -1,4 +1,4 @@
-﻿import json
+import json
 import math
 import secrets
 import hashlib
@@ -665,7 +665,7 @@ def add_to_cart(request, shop_slug, menu_item_id):
         is_available=True,
     )
     is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
-    if menu_item.price is None or (shop.pk not in (15, 26) and menu_item.price < Decimal("45.00")):
+    if menu_item.price is None or (shop.slug != "21st-sass-foodie" and shop.pk not in (15, 26) and menu_item.price < Decimal("45.00")):
         message = "This item is unavailable because its base price is below R45."
         if is_ajax:
             return JsonResponse({"success": False, "message": message}, status=400)
@@ -832,7 +832,7 @@ def cart(request, shop_slug):
 
         if not menu_item:
             continue
-        if menu_item.price is None or (shop.pk not in (15, 26) and menu_item.price < Decimal("45.00")):
+        if menu_item.price is None or (shop.slug != "21st-sass-foodie" and shop.pk not in (15, 26) and menu_item.price < Decimal("45.00")):
             cart_data.pop(cart_key, None)
             save_customer_shop_cart(saved_cart, cart_data)
             request.session["cart"] = cart_data
@@ -923,7 +923,7 @@ def update_cart(request, shop_slug, menu_item_id):
     menu_item = get_object_or_404(
         MenuItem, id=menu_id, shop=shop, is_available=True
     )
-    if menu_item.price is None or (shop.pk not in (15, 26) and menu_item.price < Decimal("45.00")):
+    if menu_item.price is None or (shop.slug != "21st-sass-foodie" and shop.pk not in (15, 26) and menu_item.price < Decimal("45.00")):
         cart.pop(item_key, None)
         save_customer_shop_cart(saved_cart, cart)
         request.session["cart"] = cart
@@ -1079,7 +1079,7 @@ def checkout(request, shop_slug):
 
         if not menu_item:
             continue
-        if menu_item.price is None or (shop.pk not in (15, 26) and menu_item.price < Decimal("45.00")):
+        if menu_item.price is None or (shop.slug != "21st-sass-foodie" and shop.pk not in (15, 26) and menu_item.price < Decimal("45.00")):
             cart_data.pop(cart_key, None)
             continue
 
@@ -1866,7 +1866,7 @@ def customer_order(request, shop_slug):
 
     menu_queryset = MenuItem.objects.filter(shop=shop)
     if not preview_mode:
-        if shop.pk in (15, 25, 26, 27):
+        if shop.slug == "21st-sass-foodie" or shop.pk in (15, 25, 26, 27):
             menu_queryset = menu_queryset.filter(
                 is_available=True,
                 price__isnull=False,
