@@ -898,6 +898,10 @@ function toggleDriverBanking() {
                     <div class="detail">
                         <span class="label">Pickup</span><br>
                         {{ request.order.shop.name }}
+                        <div style="margin-top:6px;font-size:13px;color:#555;">
+                            <strong>Pickup Address:</strong><br>
+                            {% firstof request.order.pickup_address request.order.shop.address request.order.shop.location "Pickup address not provided" %}
+                        </div>
                     </div>
 
                     <div class="detail">
@@ -1010,6 +1014,10 @@ function toggleDriverBanking() {
                     <div class="detail">
                         <span class="label">Shop</span><br>
                         {{ order.shop.name }}
+                        <div style="margin-top:6px;font-size:13px;color:#555;">
+                            <strong>Pickup Address:</strong><br>
+                            {% firstof order.pickup_address order.shop.address order.shop.location "Pickup address not provided" %}
+                        </div>
                     </div>
 
                     <div class="detail">
@@ -1052,9 +1060,9 @@ function toggleDriverBanking() {
 
                                         <div class="detail">
                         {% if order.status == "driver_assigned" %}
-                            {% if order.shop.latitude and order.shop.longitude %}
-                                <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ order.shop.latitude }},{{ order.shop.longitude }}" target="_blank" rel="noopener" style="display:inline-block;margin:10px 8px 10px 0;background:#111;color:#fff;padding:11px 18px;border-radius:9px;font-weight:800;text-decoration:none;">Navigate to Pickup - Google Maps</a>
-                                <a href="https://waze.com/ul?ll={{ order.shop.latitude }},{{ order.shop.longitude }}&amp;navigate=yes" target="_blank" rel="noopener" style="display:inline-block;margin:10px 0;background:#087eec;color:#fff;padding:11px 18px;border-radius:9px;font-weight:800;text-decoration:none;">Navigate to Pickup -  Waze</a>
+                            {% if order.pickup_latitude and order.pickup_longitude or order.shop.latitude and order.shop.longitude %}
+                                <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ order.pickup_latitude|default:order.shop.latitude }},{{ order.pickup_longitude|default:order.shop.longitude }}" target="_blank" rel="noopener" style="display:inline-block;margin:10px 8px 10px 0;background:#111;color:#fff;padding:11px 18px;border-radius:9px;font-weight:800;text-decoration:none;">Navigate to Pickup - Google Maps</a>
+                                <a href="https://waze.com/ul?ll={{ order.pickup_latitude|default:order.shop.latitude }},{{ order.pickup_longitude|default:order.shop.longitude }}&amp;navigate=yes" target="_blank" rel="noopener" style="display:inline-block;margin:10px 0;background:#087eec;color:#fff;padding:11px 18px;border-radius:9px;font-weight:800;text-decoration:none;">Navigate to Pickup -  Waze</a>
                             {% endif %}
                         {% elif order.status == "picked_up" %}
                             {% if order.customer_latitude and order.customer_longitude %}
@@ -1194,6 +1202,10 @@ function toggleDriverBanking() {
         >
             Starting AirXpress GPS...
         </div>
+
+<div id="pickup-driver-map-{{ order.id }}" class="driver-map" data-order-id="{{ order.id }}" data-destination-type="pickup" data-lat="{{ order.shop.latitude|default:'' }}" data-lng="{{ order.shop.longitude|default:'' }}" data-route-url="{% url 'get_driver_live_route' order.id %}" data-route-info-id="pickup-route-info-{{ order.id }}" style="width:100%;height:280px;margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid #3a3a3a;background:#1a1a1a;"></div>
+
+<div id="pickup-route-info-{{ order.id }}" class="driver-route-info" style="margin-top:10px;padding:12px;border-radius:10px;background:#202020;color:#ffffff;font-size:13px;">Waiting for live pickup route...</div>
 
         <div
             style="
@@ -1364,8 +1376,8 @@ function toggleDriverBanking() {
                               <div
                                   id="driver-map-{{ order.id }}"
                                   class="driver-map"
-                                  data-lat="{{ active_delivery_latitude|default:'' }}"
-                                  data-lng="{{ active_delivery_longitude|default:'' }}"
+                                  data-lat="{{ order.customer_latitude|default:'' }}"
+                                  data-lng="{{ order.customer_longitude|default:'' }}"
                                   style="
                                       width: 100%;
                                       height: 320px;

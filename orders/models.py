@@ -67,6 +67,10 @@ class Shop(models.Model):
         default=True
     )
 
+    # Enable automatic restaurant operating-hours enforcement.
+    operating_hours_enabled = models.BooleanField(default=False)
+    online_ordering_paused = models.BooleanField(default=False)
+
     created_at = models.DateTimeField(
         auto_now_add=True
     )
@@ -86,6 +90,67 @@ class Shop(models.Model):
         ],
         default="pending",
     )
+
+    def get_ordering_status(self, at=None):
+        """
+        Check whether this shop may accept orders.
+        Special-date hours override weekly hours.
+        All times use the configured South African local timezone.
+        """
+        from django.utils import timezone
+
+        if self.online_ordering_paused:
+            return False, "This restaurant has temporarily paused online ordering."
+
+        if not self.operating_hours_enabled:
+            return True, ""
+
+        local_now = timezone.localtime(at) if at else timezone.localtime()
+        current_date = local_now.date()
+        current_time = local_now.time().replace(tzinfo=None, microsecond=0)
+
+        special = self.special_operating_hours.filter(
+            date=current_date
+        ).first()
+
+        if special:
+            if special.is_closed:
+                return False, "This restaurant is closed today."
+
+            opening = special.opening_time
+            last_order = special.last_order_time
+            closing = special.closing_time
+        else:
+            schedule = self.operating_hours.filter(
+                weekday=current_date.weekday()
+            ).first()
+
+            if not schedule:
+                return False, "This restaurant has not configured its hours for today."
+
+            if schedule.is_closed:
+                return False, "This restaurant is closed today."
+
+            opening = schedule.opening_time
+            last_order = schedule.last_order_time
+            closing = schedule.closing_time
+
+        if not opening or not last_order or not closing:
+            return False, "This restaurant's opening, last-order and closing times are not fully configured."
+
+        if not (opening < last_order <= closing):
+            return False, "This restaurant's operating hours need to be corrected by its manager."
+
+        if current_time < opening:
+            return False, f"This restaurant starts accepting orders at {opening.strftime('%H:%M')}."
+
+        if current_time >= last_order:
+            return False, f"This restaurant stopped accepting orders at {last_order.strftime('%H:%M')}."
+
+        if current_time >= closing:
+            return False, f"This restaurant closed at {closing.strftime('%H:%M')}."
+
+        return True, "This restaurant is accepting orders."
 
     def __str__(self):
         return self.name
@@ -683,6 +748,26 @@ class Order(models.Model):
 
     delivery_address = models.TextField(
         blank=True
+    )
+
+    # Merchant pickup details captured when the order is created.
+    pickup_address = models.TextField(
+        blank=True,
+        default=""
+    )
+
+    pickup_latitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+    )
+
+    pickup_longitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
     )
     
     customer_latitude = models.DecimalField(
@@ -1842,3 +1927,68 @@ class DevicePerformanceReport(models.Model):
             f"{self.device_category or 'Unknown device'} - "
             f"{self.performance_mode} - {self.created_at}"
         )
+
+
+# =========================================================
+# SHOP OPERATING HOURS
+# =========================================================
+
+class ShopOperatingHours(models.Model):
+    WEEKDAYS = [
+        (0, "Monday"),
+        (1, "Tuesday"),
+        (2, "Wednesday"),
+        (3, "Thursday"),
+        (4, "Friday"),
+        (5, "Saturday"),
+        (6, "Sunday"),
+    ]
+
+    shop = models.ForeignKey(
+        Shop,
+        on_delete=models.CASCADE,
+        related_name="operating_hours",
+    )
+    weekday = models.PositiveSmallIntegerField(choices=WEEKDAYS)
+    is_closed = models.BooleanField(default=False)
+    opening_time = models.TimeField(null=True, blank=True)
+    last_order_time = models.TimeField(null=True, blank=True)
+    closing_time = models.TimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["weekday"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["shop", "weekday"],
+                name="unique_shop_operating_weekday",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.shop.name} - {self.get_weekday_display()}"
+
+
+class ShopSpecialHours(models.Model):
+    shop = models.ForeignKey(
+        Shop,
+        on_delete=models.CASCADE,
+        related_name="special_operating_hours",
+    )
+    date = models.DateField()
+    is_closed = models.BooleanField(default=False)
+    opening_time = models.TimeField(null=True, blank=True)
+    last_order_time = models.TimeField(null=True, blank=True)
+    closing_time = models.TimeField(null=True, blank=True)
+    reason = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["date"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["shop", "date"],
+                name="unique_shop_special_date",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.shop.name} - {self.date}"

@@ -2,6 +2,8 @@
 
 from .models import (
     Shop,
+    ShopOperatingHours,
+    ShopSpecialHours,
     StaffProfile,
     Driver,
     Category,
@@ -26,6 +28,7 @@ class ShopAdmin(admin.ModelAdmin):
         "whatsapp_number",
         "location",
         "is_active",
+        "operating_hours_enabled",
         "created_at",
     )
 
@@ -60,6 +63,7 @@ class ShopAdmin(admin.ModelAdmin):
         "latitude",
         "longitude",
         "is_active",
+        "operating_hours_enabled",
         "created_at",
         "bank_name",
         "account_holder_name",
@@ -408,3 +412,38 @@ class DriverAdmin(admin.ModelAdmin):
 
 
 
+
+
+# =========================================================
+# SHOP OPERATING HOURS ADMIN
+# =========================================================
+
+@admin.register(ShopOperatingHours)
+class ShopOperatingHoursAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "weekday",
+        "is_closed",
+        "opening_time",
+        "last_order_time",
+        "closing_time",
+    )
+    list_filter = ("shop", "weekday", "is_closed")
+    search_fields = ("shop__name",)
+    ordering = ("shop", "weekday")
+
+
+@admin.register(ShopSpecialHours)
+class ShopSpecialHoursAdmin(admin.ModelAdmin):
+    list_display = (
+        "shop",
+        "date",
+        "is_closed",
+        "opening_time",
+        "last_order_time",
+        "closing_time",
+        "reason",
+    )
+    list_filter = ("shop", "date", "is_closed")
+    search_fields = ("shop__name", "reason")
+    ordering = ("shop", "date")

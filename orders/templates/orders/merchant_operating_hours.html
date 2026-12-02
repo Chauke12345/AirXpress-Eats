@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ shop.name }} | Operating Hours</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #080808;
+            color: #eee;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        header {
+            background: #050505;
+            border-bottom: 1px solid #303030;
+            padding: 18px 24px;
+        }
+        .header-inner {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        h1 { margin: 0; font-size: 23px; color: #fff; }
+        .sub { color: #aaa; margin: 7px 0 0; font-size: 14px; }
+        a { color: #f2c66d; text-decoration: none; }
+        main { max-width: 1150px; margin: 28px auto; padding: 0 18px 50px; }
+        .panel {
+            background: #151515;
+            border: 1px solid #303030;
+            border-radius: 13px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
+        h2 { margin: 0 0 10px; color: #fff; font-size: 20px; }
+        .hint { color: #aaa; font-size: 14px; line-height: 1.5; margin: 0 0 18px; }
+        .status {
+            padding: 14px 16px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            background: #202020;
+            border: 1px solid #444;
+        }
+        .status.paused { border-color: #a84a4a; }
+        .status.active { border-color: #39865a; }
+        .messages { margin-bottom: 18px; }
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background: #252525;
+            border-left: 4px solid #d5aa54;
+        }
+        .message.error { border-left-color: #d65b5b; }
+        .weekly-row {
+            display: grid;
+            grid-template-columns: 1.1fr 1.1fr 1.1fr 1.1fr 0.8fr;
+            gap: 12px;
+            align-items: end;
+            padding: 13px 0;
+            border-bottom: 1px solid #303030;
+        }
+        .weekly-row.heading { color: #aaa; font-size: 12px; font-weight: bold; }
+        label { display: block; color: #bbb; font-size: 13px; margin-bottom: 7px; }
+        input[type="time"], input[type="date"], input[type="text"] {
+            width: 100%;
+            min-height: 42px;
+            padding: 9px;
+            background: #090909;
+            color: #fff;
+            border: 1px solid #454545;
+            border-radius: 7px;
+        }
+        input:disabled { opacity: .35; }
+        .closed {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 42px;
+            color: #ddd;
+            font-size: 13px;
+        }
+        input[type="checkbox"] { accent-color: #d5aa54; width: 17px; height: 17px; }
+        .toggle-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 16px 0;
+            color: #eee;
+        }
+        button {
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 18px;
+            min-height: 43px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .primary { background: #d6ad60; color: #17120a; }
+        .danger { background: #8e3030; color: white; }
+        .success { background: #246b45; color: white; }
+        .secondary { background: #333; color: white; }
+        .special-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+        .field { margin-bottom: 13px; }
+        .special-card {
+            background: #0c0c0c;
+            border: 1px solid #333;
+            border-radius: 9px;
+            padding: 15px;
+            margin-top: 12px;
+        }
+        .special-card form { margin-top: 10px; }
+        .time-summary { color: #bbb; font-size: 13px; line-height: 1.7; }
+        .inline-form { display: inline; }
+        .empty { color: #999; padding: 12px 0; }
+        @media(max-width: 760px) {
+            main { margin-top: 18px; padding: 0 12px 35px; }
+            .panel { padding: 16px; }
+            .weekly-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .weekly-row.heading { display: none; }
+            .day-name { grid-column: 1 / -1; font-weight: bold; color: #fff; }
+            .special-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>AirXpress Eats | Operating Hours</h1>
+            <p class="sub">{{ shop.name }} — Merchant settings</p>
+        </div>
+        <a href="{% url 'staff_dashboard' %}">← Back to dashboard</a>
+    </div>
+</header>
+
+<main>
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message {% if message.tags == 'error' %}error{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <section class="panel">
+        <h2>Online ordering control</h2>
+        <p class="hint">Pause ordering temporarily without changing your normal weekly or special-date schedule.</p>
+
+        {% if shop.online_ordering_paused %}
+        <div class="status paused"><strong>Ordering is paused.</strong> Customers cannot place new orders.</div>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="resume_ordering">
+            <button class="success" type="submit">Resume online ordering</button>
+        </form>
+        {% else %}
+        <div class="status active"><strong>Manual pause is off.</strong> Your schedule determines ordering availability when schedule enforcement is enabled.</div>
+        <form method="post" onsubmit="return confirm('Pause online ordering for this shop?');">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="pause_ordering">
+            <button class="danger" type="submit">Pause online ordering</button>
+        </form>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>Weekly operating schedule</h2>
+        <p class="hint">Set different hours for each day. Last orders must be accepted before or at closing time. Overnight trading hours are not supported by this schedule.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="save_weekly">
+
+            <label class="toggle-line">
+                <input type="checkbox" name="operating_hours_enabled"
+                       {% if shop.operating_hours_enabled %}checked{% endif %}>
+                Enable automatic operating-hours enforcement
+            </label>
+
+            <div class="weekly-row heading">
+                <div>Day</div><div>Opening</div><div>Last orders</div><div>Closing</div><div>Closed</div>
+            </div>
+
+            {% for row in weekly_rows %}
+            <div class="weekly-row">
+                <div class="day-name">{{ row.day_name }}</div>
+                <div>
+                    <label>Opening time</label>
+                    <input type="time" name="opening_{{ row.weekday }}"
+                           value="{% if row.schedule.opening_time %}{{ row.schedule.opening_time|time:'H:i' }}{% endif %}"
+                           {% if row.schedule.is_closed %}disabled{% endif %}>
+                </div>
+                <div>
+                    <label>Last order</label>
+                    <input type="time" name="last_order_{{ row.weekday }}"
+                           value="{% if row.schedule.last_order_time %}{{ row.schedule.last_order_time|time:'H:i' }}{% endif %}"
+                           {% if row.schedule.is_closed %}disabled{% endif %}>
+                </div>
+                <div>
+                    <label>Closing time</label>
+                    <input type="time" name="closing_{{ row.weekday }}"
+                           value="{% if row.schedule.closing_time %}{{ row.schedule.closing_time|time:'H:i' }}{% endif %}"
+                           {% if row.schedule.is_closed %}disabled{% endif %}>
+                </div>
+                <div class="closed">
+                    <input type="checkbox" name="closed_{{ row.weekday }}"
+                           {% if row.schedule.is_closed %}checked{% endif %}
+                           onchange="toggleDay(this)">
+                    Closed
+                </div>
+            </div>
+            {% endfor %}
+
+            <p style="margin-top:20px">
+                <button class="primary" type="submit">Save weekly schedule</button>
+            </p>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Special dates and holidays</h2>
+        <p class="hint">Add a date-specific closure or different hours. These settings override the normal weekly schedule for that date.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_special">
+
+            <div class="special-grid">
+                <div class="field">
+                    <label for="special_date">Date</label>
+                    <input id="special_date" type="date" name="special_date" required>
+                </div>
+                <div class="field">
+                    <label for="reason">Reason / description</label>
+                    <input id="reason" type="text" name="reason" maxlength="200"
+                           placeholder="e.g. Public holiday">
+                </div>
+                <div class="field">
+                    <label for="special_opening">Opening time</label>
+                    <input id="special_opening" type="time" name="special_opening">
+                </div>
+                <div class="field">
+                    <label for="special_last_order">Last-order time</label>
+                    <input id="special_last_order" type="time" name="special_last_order">
+                </div>
+                <div class="field">
+                    <label for="special_closing">Closing time</label>
+                    <input id="special_closing" type="time" name="special_closing">
+                </div>
+            </div>
+
+            <label class="toggle-line">
+                <input type="checkbox" name="special_closed" id="special_closed"
+                       onchange="toggleSpecial(this)">
+                Closed for this date
+            </label>
+
+            <button class="primary" type="submit">Save special date</button>
+        </form>
+
+        <h2 style="margin-top:28px">Saved special dates</h2>
+        {% for special in special_hours %}
+        <div class="special-card">
+            <strong>{{ special.date|date:"D, d M Y" }}</strong>
+            {% if special.reason %} — {{ special.reason }}{% endif %}
+            {% if special.is_closed %}
+            <div class="time-summary">Closed all day</div>
+            {% else %}
+            <div class="time-summary">
+                Opens {{ special.opening_time|time:"H:i" }} ·
+                Last orders {{ special.last_order_time|time:"H:i" }} ·
+                Closes {{ special.closing_time|time:"H:i" }}
+            </div>
+            {% endif %}
+            <form method="post" onsubmit="return confirm('Remove this special-date override?');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete_special">
+                <input type="hidden" name="special_id" value="{{ special.id }}">
+                <button class="secondary" type="submit">Remove override</button>
+            </form>
+        </div>
+        {% empty %}
+        <p class="empty">No special dates have been added.</p>
+        {% endfor %}
+    </section>
+</main>
+
+<script>
+function toggleDay(checkbox) {
+    const row = checkbox.closest(".weekly-row");
+    row.querySelectorAll('input[type="time"]').forEach(input => {
+        input.disabled = checkbox.checked;
+    });
+}
+function toggleSpecial(checkbox) {
+    ["special_opening", "special_last_order", "special_closing"].forEach(id => {
+        document.getElementById(id).disabled = checkbox.checked;
+    });
+}
+</script>
+</body>
+</html>

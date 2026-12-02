@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>    {% load static %}
     <meta charset="UTF-8">
@@ -2097,6 +2097,12 @@
     <a href="{% url 'shop_banking_details' %}" class="history-link icon-nav-link">
         Banking Details
     </a>
+
+    {% if request.user.staff_profile.role == "owner" or request.user.staff_profile.role == "manager" %}
+    <a href="{% url 'merchant_operating_hours' %}" class="history-link icon-nav-link">
+        Operating Hours
+    </a>
+    {% endif %}
 
     <a href="{% url 'airxpress_help' %}" class="history-link icon-nav-link">Need Help?</a>
 <form method="POST" action="{% url 'staff_logout' %}" class="logout-form">

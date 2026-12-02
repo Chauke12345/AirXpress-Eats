@@ -197,6 +197,11 @@ urlpatterns = [
         views.update_driver_location,
         name="update_driver_location",
     ),
+    path(
+        "driver/orders/<int:order_id>/live-route/",
+        views.get_driver_live_route,
+        name="get_driver_live_route",
+    ),
 
 
     # =========================================================
@@ -404,6 +409,12 @@ urlpatterns = [
         "merchant/banking-details/",
         views.shop_banking_details,
         name="shop_banking_details",
+    ),
+
+    path(
+        "merchant/operating-hours/",
+        views.merchant_operating_hours,
+        name="merchant_operating_hours",
     ),
 
     path(

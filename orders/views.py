@@ -82,6 +82,8 @@ from .models import (
     DevicePerformanceReport,
     Shop,
     StaffProfile,
+    ShopOperatingHours,
+    ShopSpecialHours,
     ShopSubscriptionPayment,
     SupportTicket
 )
@@ -488,9 +490,9 @@ def home(request):
     # Keep MenuItem.price unchanged for shop accounting and payouts.
     for row in category_rows:
         for item in row["items"]:
-            item.customer_price = (
-                (item.price or Decimal("0.00")) * Decimal("1.25")
-            ).quantize(Decimal("0.01"))
+            item.customer_price = customer_price_for_shop(
+                item.price, shop.pk, category_name=item.category.name
+            )
 
     # Mozeka & Sons: assign weekday menu headings.
     if shop.pk == 20 and shop.name == "Mozeka & Sons Catering Services":
@@ -511,8 +513,7 @@ def home(request):
     # Assign separately to the actual objects used by Popular Picks.
     for item in popular_items:
         item.customer_price = customer_price_for_shop(
-            item.price,
-            shop.pk,
+            item.price, shop.pk, category_name=item.category.name
         )
 
     context = {
@@ -561,14 +562,22 @@ NALEDI_EXTRAS_CATALOG = (
 )
 
 
-def customer_price_for_shop(base_price, shop_id):
-    """Apply the 25% markup; Ko Djyong rounds up to whole rands."""
+def customer_price_for_shop(base_price, shop_id, category_name=None):
+    """Apply shop-specific customer markup without changing shop prices."""
     base = Decimal(str(base_price or "0.00"))
-    marked_up = base * Decimal("1.25")
+
+    if shop_id == 27 and str(category_name or "").strip().casefold() == "drinks":
+        markup = Decimal("1.10")
+    else:
+        markup = Decimal("1.25")
+
+    marked_up = base * markup
+
     if shop_id == 15:
         return marked_up.quantize(
             Decimal("1"), rounding=ROUND_CEILING
         ).quantize(Decimal("0.01"))
+
     return marked_up.quantize(Decimal("0.01"))
 
 
@@ -725,7 +734,7 @@ def add_to_cart(request, shop_slug, menu_item_id):
             for extra_id in sorted(selected_ids):
                 extra = catalog[extra_id]
                 base_price = extra.price
-                customer_price = customer_price_for_shop(base_price, shop.pk)
+                customer_price = customer_price_for_shop(base_price, shop.pk, category_name=extra.category.name)
                 selected_extras.append({
                     "id": extra_id,
                     "name": extra.name,
@@ -844,7 +853,7 @@ def cart(request, shop_slug):
 
         if menu_item.pricing_type == "fixed":
             shop_unit_price = menu_item.price or Decimal("0.00")
-            customer_unit_price = customer_price_for_shop(shop_unit_price, shop.pk)
+            customer_unit_price = customer_price_for_shop(shop_unit_price, shop.pk, category_name=menu_item.category.name)
             shop_unit_total = shop_unit_price + extras_base_total
             customer_unit_total = customer_unit_price + extras_customer_total
             shop_line_total = shop_unit_total * quantity
@@ -863,8 +872,10 @@ def cart(request, shop_slug):
         else:
             shop_amount = Decimal(str(cart_item.get("amount", "0.00")))
             unit_price = (
-                shop_amount * Decimal("1.25")
-            ).quantize(Decimal("0.01"))
+                customer_price_for_shop(
+                    shop_amount, shop.pk, category_name=menu_item.category.name
+                )
+            )
             line_total = unit_price
             shop_line_total = shop_amount
 
@@ -946,7 +957,7 @@ def update_cart(request, shop_slug, menu_item_id):
             (Decimal(str(extra.get("customer_price", "0.00"))) for extra in extras),
             Decimal("0.00"),
         )
-        customer_unit_price = customer_price_for_shop(menu_item.price, shop.pk) + extras_customer_total
+        customer_unit_price = customer_price_for_shop(menu_item.price, shop.pk, category_name=menu_item.category.name) + extras_customer_total
         line_total = customer_unit_price * quantity
 
     save_customer_shop_cart(saved_cart, cart)
@@ -969,11 +980,11 @@ def update_cart(request, shop_slug, menu_item_id):
                 (Decimal(str(extra.get("customer_price", "0.00"))) for extra in extras),
                 Decimal("0.00"),
             )
-            unit_price = customer_price_for_shop(cart_menu_item.price, shop.pk) + extras_total
+            unit_price = customer_price_for_shop(cart_menu_item.price, shop.pk, category_name=cart_menu_item.category.name) + extras_total
             subtotal += unit_price * cart_quantity
         else:
             amount = Decimal(str(cart_item.get("amount", "0.00")))
-            subtotal += (amount * Decimal("1.25")).quantize(Decimal("0.01"))
+            subtotal += customer_price_for_shop(amount, shop.pk, category_name=cart_menu_item.category.name)
 
     cart_count = sum(max(0, int(item.get("quantity", 0))) for item in cart.values())
 
@@ -1029,11 +1040,11 @@ def remove_from_cart(request, shop_slug, menu_item_id):
                 (Decimal(str(extra.get("customer_price", "0.00"))) for extra in extras),
                 Decimal("0.00"),
             )
-            unit_price = customer_price_for_shop(cart_menu_item.price, shop.pk) + extras_total
+            unit_price = customer_price_for_shop(cart_menu_item.price, shop.pk, category_name=cart_menu_item.category.name) + extras_total
             subtotal += unit_price * quantity
         else:
             amount = Decimal(str(cart_item.get("amount", "0.00")))
-            subtotal += (amount * Decimal("1.25")).quantize(Decimal("0.01"))
+            subtotal += customer_price_for_shop(amount, shop.pk, category_name=cart_menu_item.category.name)
 
     cart_count = sum(max(0, int(item.get("quantity", 0))) for item in cart.values())
 
@@ -1086,7 +1097,7 @@ def checkout(request, shop_slug):
 
         if menu_item.pricing_type == "fixed":
             shop_unit_price = menu_item.price or Decimal("0.00")
-            customer_unit_price = customer_price_for_shop(shop_unit_price, shop.pk)
+            customer_unit_price = customer_price_for_shop(shop_unit_price, shop.pk, category_name=menu_item.category.name)
             shop_unit_total = shop_unit_price + extras_base_total
             customer_unit_total = customer_unit_price + extras_customer_total
             shop_line_total = shop_unit_total * quantity
@@ -1094,8 +1105,10 @@ def checkout(request, shop_slug):
         else:
             shop_unit_price = Decimal(str(cart_item.get("amount", "0.00")))
             customer_unit_total = (
-                shop_unit_price * Decimal("1.25")
-            ).quantize(Decimal("0.01"))
+                customer_price_for_shop(
+                    shop_unit_price, shop.pk, category_name=menu_item.category.name
+                )
+            )
             quantity = 1
             shop_line_total = shop_unit_price
             line_total = customer_unit_total
@@ -1212,6 +1225,17 @@ def checkout(request, shop_slug):
             "checkout_action",
             "calculate",
         )
+
+        # Enforce restaurant operating hours before order confirmation.
+        if action == "confirm" and shop.operating_hours_enabled:
+            accepting, availability_message = shop.get_ordering_status()
+
+            if not accepting:
+                messages.error(request, availability_message)
+                return redirect(
+                    "customer_order",
+                    shop_slug=shop.slug,
+                )
 
         if not customer_name:
 
@@ -1394,6 +1418,9 @@ def checkout(request, shop_slug):
                                     customer_name=customer_name,
                                     whatsapp_number=whatsapp_number,
                                     delivery_address=delivery_address,
+                                    pickup_address=(shop.address or shop.location or "").strip(),
+                                    pickup_latitude=shop.latitude,
+                                    pickup_longitude=shop.longitude,
                                     order_type="delivery",
                                     order_source="online",
                                     pricing_version="markup_25_v1",
@@ -1866,8 +1893,7 @@ def customer_order(request, shop_slug):
     )
     for item in menu_items:
         item.customer_price = customer_price_for_shop(
-            item.price,
-            shop.pk,
+            item.price, shop.pk, category_name=item.category.name
         )
 
     # Weekday headings for Mozeka & Sons only.
@@ -2128,7 +2154,7 @@ def customer_order(request, shop_slug):
                 "id": extra_id,
                 "name": name,
                 "base_price": base_price,
-                "customer_price": customer_price_for_shop(base_price, shop.pk),
+                "customer_price": customer_price_for_shop(base_price, shop.pk, category_name=extra.category.name),
             }
             for extra_id, name, base_price in NALEDI_EXTRAS_CATALOG
         ]
@@ -2138,7 +2164,7 @@ def customer_order(request, shop_slug):
                 "id": str(extra.pk),
                 "name": extra.name,
                 "base_price": extra.price,
-                "customer_price": customer_price_for_shop(extra.price, shop.pk),
+                "customer_price": customer_price_for_shop(extra.price, shop.pk, category_name=extra.category.name),
             }
             for extra in MenuItem.objects.filter(
                 shop=shop,
@@ -2852,6 +2878,95 @@ def update_driver_location(request, order_id):
         )
 
     return JsonResponse(response)
+
+@user_passes_test(
+    lambda user: (
+        user.is_authenticated
+        and hasattr(user, "driver_profile")
+    ),
+    login_url="/driver/login/",
+)
+def get_driver_live_route(request, order_id):
+
+    if request.method != "GET":
+        return JsonResponse(
+            {"success": False, "error": "GET request required."},
+            status=405,
+        )
+
+    driver = request.user.driver_profile
+
+    order = get_object_or_404(
+        Order.objects.select_related("driver", "shop"),
+        id=order_id,
+    )
+
+    if not order.driver or order.driver_id != driver.id:
+        return JsonResponse(
+            {"success": False, "error": "You are not assigned to this order."},
+            status=403,
+        )
+
+    if order.status not in ("driver_assigned", "picked_up"):
+        return JsonResponse(
+            {"success": False, "error": "Live routing is not active."},
+            status=400,
+        )
+
+    if (
+        order.driver_latitude is None
+        or order.driver_longitude is None
+    ):
+        return JsonResponse(
+            {"success": False, "error": "Waiting for driver GPS location."},
+            status=400,
+        )
+
+    if order.status == "driver_assigned":
+        destination_latitude = order.shop.latitude if order.shop else None
+        destination_longitude = order.shop.longitude if order.shop else None
+        destination_type = "pickup"
+    else:
+        destination_latitude = order.customer_latitude
+        destination_longitude = order.customer_longitude
+        destination_type = "delivery"
+
+    if (
+        destination_latitude is None
+        or destination_longitude is None
+    ):
+        return JsonResponse(
+            {"success": False, "error": "Destination GPS coordinates unavailable."},
+            status=400,
+        )
+
+    try:
+        route = calculate_driver_route(
+            order.driver_latitude,
+            order.driver_longitude,
+            destination_latitude,
+            destination_longitude,
+        )
+
+        if not route:
+            return JsonResponse(
+                {"success": False, "error": "No driving route returned."},
+                status=503,
+            )
+
+        return JsonResponse({
+            "success": True,
+            "destination_type": destination_type,
+            "distance_km": route["distance_km"],
+            "duration_minutes": route["duration_minutes"],
+            "geometry": route["geometry"],
+        })
+
+    except MapboxError as exc:
+        return JsonResponse(
+            {"success": False, "error": str(exc)},
+            status=503,
+        )
 @customer_required
 
 def customer_invoice(request, shop_slug, order_id):
@@ -5163,6 +5278,211 @@ def staff_dashboard(request):
 # =========================================================
 # SHOP BANKING DETAILS
 # =========================================================
+
+@login_required(login_url="/merchant/login/")
+def merchant_operating_hours(request):
+    """
+    Manage operating hours for the authenticated merchant's own shop.
+    Only owners and managers may change shop-wide ordering settings.
+    """
+    from datetime import datetime
+
+    profile = get_staff_profile(request.user)
+
+    if profile is None:
+        messages.error(request, "You are not authorised to access these settings.")
+        return redirect("staff_login")
+
+    if profile.role not in {"owner", "manager"}:
+        messages.error(request, "Only shop owners and managers can manage operating hours.")
+        return redirect("staff_dashboard")
+
+    shop = profile.shop
+
+    if request.method == "POST":
+        action = request.POST.get("action", "").strip()
+
+        if action == "pause_ordering":
+            shop.online_ordering_paused = True
+            shop.save(update_fields=["online_ordering_paused"])
+            messages.success(request, "Online ordering has been paused for your shop.")
+            return redirect("merchant_operating_hours")
+
+        if action == "resume_ordering":
+            shop.online_ordering_paused = False
+            shop.save(update_fields=["online_ordering_paused"])
+            messages.success(request, "Online ordering has been resumed.")
+            return redirect("merchant_operating_hours")
+
+        if action == "save_weekly":
+            weekly_values = []
+            errors = []
+
+            for weekday, day_name in ShopOperatingHours.WEEKDAYS:
+                is_closed = request.POST.get(f"closed_{weekday}") == "on"
+
+                if is_closed:
+                    weekly_values.append({
+                        "weekday": weekday,
+                        "is_closed": True,
+                        "opening_time": None,
+                        "last_order_time": None,
+                        "closing_time": None,
+                    })
+                    continue
+
+                raw_opening = request.POST.get(f"opening_{weekday}", "").strip()
+                raw_last_order = request.POST.get(f"last_order_{weekday}", "").strip()
+                raw_closing = request.POST.get(f"closing_{weekday}", "").strip()
+
+                try:
+                    opening = datetime.strptime(raw_opening, "%H:%M").time()
+                    last_order = datetime.strptime(raw_last_order, "%H:%M").time()
+                    closing = datetime.strptime(raw_closing, "%H:%M").time()
+                except ValueError:
+                    errors.append(f"{day_name}: enter opening, last-order and closing times.")
+                    continue
+
+                if not (opening < last_order <= closing):
+                    errors.append(
+                        f"{day_name}: opening must be before last order, "
+                        "and last order must not be after closing."
+                    )
+                    continue
+
+                weekly_values.append({
+                    "weekday": weekday,
+                    "is_closed": False,
+                    "opening_time": opening,
+                    "last_order_time": last_order,
+                    "closing_time": closing,
+                })
+
+            if errors:
+                for error in errors:
+                    messages.error(request, error)
+            else:
+                with transaction.atomic():
+                    for values in weekly_values:
+                        weekday = values.pop("weekday")
+                        ShopOperatingHours.objects.update_or_create(
+                            shop=shop,
+                            weekday=weekday,
+                            defaults=values,
+                        )
+
+                    shop.operating_hours_enabled = (
+                        request.POST.get("operating_hours_enabled") == "on"
+                    )
+                    shop.save(update_fields=["operating_hours_enabled"])
+
+                messages.success(request, "Your weekly operating hours have been saved.")
+
+            return redirect("merchant_operating_hours")
+
+        if action == "add_special":
+            raw_date = request.POST.get("special_date", "").strip()
+            reason = request.POST.get("reason", "").strip()
+            is_closed = request.POST.get("special_closed") == "on"
+
+            try:
+                special_date = datetime.strptime(raw_date, "%Y-%m-%d").date()
+            except ValueError:
+                messages.error(request, "Please enter a valid special date.")
+                return redirect("merchant_operating_hours")
+
+            if special_date < timezone.localdate():
+                messages.error(request, "A special date cannot be in the past.")
+                return redirect("merchant_operating_hours")
+
+            if is_closed:
+                defaults = {
+                    "is_closed": True,
+                    "opening_time": None,
+                    "last_order_time": None,
+                    "closing_time": None,
+                    "reason": reason,
+                }
+            else:
+                try:
+                    opening = datetime.strptime(
+                        request.POST.get("special_opening", "").strip(), "%H:%M"
+                    ).time()
+                    last_order = datetime.strptime(
+                        request.POST.get("special_last_order", "").strip(), "%H:%M"
+                    ).time()
+                    closing = datetime.strptime(
+                        request.POST.get("special_closing", "").strip(), "%H:%M"
+                    ).time()
+                except ValueError:
+                    messages.error(
+                        request,
+                        "Enter opening, last-order and closing times for this special date."
+                    )
+                    return redirect("merchant_operating_hours")
+
+                if not (opening < last_order <= closing):
+                    messages.error(
+                        request,
+                        "Special-date opening must be before last order, "
+                        "and last order must not be after closing."
+                    )
+                    return redirect("merchant_operating_hours")
+
+                defaults = {
+                    "is_closed": False,
+                    "opening_time": opening,
+                    "last_order_time": last_order,
+                    "closing_time": closing,
+                    "reason": reason,
+                }
+
+            ShopSpecialHours.objects.update_or_create(
+                shop=shop,
+                date=special_date,
+                defaults=defaults,
+            )
+            messages.success(request, "Special-date hours have been saved.")
+            return redirect("merchant_operating_hours")
+
+        if action == "delete_special":
+            special_id = request.POST.get("special_id", "").strip()
+            ShopSpecialHours.objects.filter(
+                shop=shop,
+                id=special_id,
+            ).delete()
+            messages.success(request, "The special-date override has been removed.")
+            return redirect("merchant_operating_hours")
+
+        messages.error(request, "The requested action was not recognised.")
+        return redirect("merchant_operating_hours")
+
+    weekly_hours = {
+        item.weekday: item
+        for item in ShopOperatingHours.objects.filter(shop=shop)
+    }
+
+    special_hours = ShopSpecialHours.objects.filter(shop=shop)
+
+    return render(
+        request,
+        "orders/merchant_operating_hours.html",
+        {
+            "shop": shop,
+            "weekdays": ShopOperatingHours.WEEKDAYS,
+            "weekly_hours": weekly_hours,
+            "weekly_rows": [
+                {
+                    "weekday": weekday,
+                    "day_name": day_name,
+                    "schedule": weekly_hours.get(weekday),
+                }
+                for weekday, day_name in ShopOperatingHours.WEEKDAYS
+            ],
+            "special_hours": special_hours,
+        },
+    )
+
 
 @login_required(login_url="/merchant/login/")
 def shop_banking_details(request):
