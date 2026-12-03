@@ -1,4 +1,4 @@
-{% load static %}
+﻿{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -551,6 +551,24 @@ body {
     display: block;
     overflow-wrap: anywhere;
 }
+.restaurant-hours-panel {
+    margin: 10px 0 14px;
+    padding: 12px 14px;
+    max-width: 440px;
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 12px;
+    color: #eee;
+    font-size: 13px;
+}
+
+.restaurant-hours-status { margin-bottom: 9px; font-weight: 700; }
+.restaurant-hours-status.open { color: #55d98a; }
+.restaurant-hours-status.closed { color: #ff8585; }
+.restaurant-hours-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+.restaurant-hours-day { display: flex; justify-content: space-between; gap: 8px; color: #ccc; }
+.restaurant-hours-day strong { color: #fff; font-weight: 600; }
+
 .customer-subtitle {
     margin: 0 0 13px;
     color: #666666;
@@ -2648,6 +2666,45 @@ textarea {
     <span class="restaurant-kicker">RESTAURANT</span>
     <span class="restaurant-display-name">{{ shop.name }}</span>
 </div>
+
+            {% if shop.operating_hours_enabled %}
+            <div class="restaurant-hours-panel">
+
+                <div class="restaurant-hours-status {% if accepting_orders %}open{% else %}closed{% endif %}">
+                    {% if accepting_orders %}
+                        ● Accepting Orders
+                    {% else %}
+                        ● Not Accepting Orders
+                    {% endif %}
+                </div>
+
+                {% if ordering_message and not accepting_orders %}
+                    <div style="margin-bottom: 9px; color: #cccccc;">
+                        {{ ordering_message }}
+                    </div>
+                {% endif %}
+
+                {% if weekly_hours %}
+                <div class="restaurant-hours-list">
+                    {% for day in weekly_hours %}
+                    <div class="restaurant-hours-day">
+                        <span>{{ day.get_weekday_display }}</span>
+                        <strong>
+                            {% if day.is_closed %}
+                                Closed
+                            {% elif day.opening_time and day.closing_time %}
+                                {{ day.opening_time|time:"g:i A" }} – {{ day.closing_time|time:"g:i A" }}
+                            {% else %}
+                                Hours unavailable
+                            {% endif %}
+                        </strong>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+            </div>
+            {% endif %}
 
             <div class="customer-subtitle">
                 Food delivered to your door

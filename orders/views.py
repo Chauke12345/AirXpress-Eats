@@ -2154,7 +2154,7 @@ def customer_order(request, shop_slug):
                 "id": extra_id,
                 "name": name,
                 "base_price": base_price,
-                "customer_price": customer_price_for_shop(base_price, shop.pk, category_name=extra.category.name),
+                "customer_price": customer_price_for_shop(base_price, shop.pk),
             }
             for extra_id, name, base_price in NALEDI_EXTRAS_CATALOG
         ]
@@ -2177,12 +2177,23 @@ def customer_order(request, shop_slug):
     else:
         extras_options = []
 
+    weekly_hours = []
+    accepting_orders = True
+    ordering_message = ""
+
+    if shop.operating_hours_enabled:
+        weekly_hours = list(shop.operating_hours.all())
+        accepting_orders, ordering_message = shop.get_ordering_status()
+
     context = {
         "shop": shop,
         "form": form,
         "menu_items": menu_items,
         "preview_mode": preview_mode,
         "extras_options": extras_options,
+        "weekly_hours": weekly_hours,
+        "accepting_orders": accepting_orders,
+        "ordering_message": ordering_message,
     }
 
     return render(
@@ -9536,6 +9547,7 @@ def customer_device_performance_report(request):
     )
 
     return JsonResponse({"ok": True})
+
 
 
 
