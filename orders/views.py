@@ -1866,7 +1866,7 @@ def customer_order(request, shop_slug):
 
     menu_queryset = MenuItem.objects.filter(shop=shop)
     if not preview_mode:
-        if shop.slug == "21st-sass-foodie" or shop.pk in (15, 25, 26, 27):
+        if shop.slug == "21st-sass-foodie" or shop.pk in (15, 25, 26, 27, 31):
             menu_queryset = menu_queryset.filter(
                 is_available=True,
                 price__isnull=False,
