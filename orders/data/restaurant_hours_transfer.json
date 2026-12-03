@@ -1,0 +1,882 @@
+[
+  {
+    "name": "2-1st Sass Foodie",
+    "slug": "21st-sass-foodie",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      }
+    ]
+  },
+  {
+    "name": "Food-Zone",
+    "slug": "food-zone",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "16:30:00",
+        "closing_time": "17:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "16:30:00",
+        "closing_time": "17:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "16:30:00",
+        "closing_time": "17:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "16:30:00",
+        "closing_time": "17:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "16:30:00",
+        "closing_time": "17:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "16:30:00",
+        "closing_time": "17:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "16:30:00",
+        "closing_time": "17:00:00"
+      }
+    ]
+  },
+  {
+    "name": "Goodhope- Restaurant",
+    "slug": "goodhope-restaurant",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      }
+    ]
+  },
+  {
+    "name": "KhomboKate Kota Inn",
+    "slug": "khombokate-kota-inn",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "22:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "22:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "22:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "22:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "22:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "22:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      }
+    ]
+  },
+  {
+    "name": "Ko Djyong",
+    "slug": "ko-djyong",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      }
+    ]
+  },
+  {
+    "name": "Mama-Lebza",
+    "slug": "mama-lebza",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      }
+    ]
+  },
+  {
+    "name": "Masuku Inc. Catering Services",
+    "slug": "masuku-inc-catering-services",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      }
+    ]
+  },
+  {
+    "name": "Mozeka & Sons Catering Services",
+    "slug": "mozeka-sons-catering-services",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      }
+    ]
+  },
+  {
+    "name": "Munchie Fellas",
+    "slug": "munchie-fellas",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      }
+    ]
+  },
+  {
+    "name": "NTIMAS African Cuisine",
+    "slug": "ntimas-african-cuisine",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "11:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 2,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 3,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 4,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 5,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 6,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      }
+    ]
+  },
+  {
+    "name": "Naledi's Slay & Takeaway",
+    "slug": "naledis-slay-takeaway",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      }
+    ]
+  },
+  {
+    "name": "Pandora",
+    "slug": "pandora",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:00:00",
+        "closing_time": "19:30:00"
+      }
+    ]
+  },
+  {
+    "name": "Porangi World",
+    "slug": "porangi-world",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "12:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "12:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "12:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "12:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "12:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "12:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "12:30:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      }
+    ]
+  },
+  {
+    "name": "Skop-Sunday",
+    "slug": "skop-sunday",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 1,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 2,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 3,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 4,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 5,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "09:30:00",
+        "last_order_time": "16:30:00",
+        "closing_time": "17:00:00"
+      }
+    ]
+  },
+  {
+    "name": "The Love of Alex",
+    "slug": "the-love-of-alex",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": false,
+        "opening_time": "11:00:00",
+        "last_order_time": "18:30:00",
+        "closing_time": "19:00:00"
+      }
+    ]
+  },
+  {
+    "name": "Vele N'S Catering",
+    "slug": "vele-ns-catering",
+    "hours": [
+      {
+        "weekday": 0,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "20:00:00"
+      },
+      {
+        "weekday": 1,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "20:00:00"
+      },
+      {
+        "weekday": 2,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "20:00:00"
+      },
+      {
+        "weekday": 3,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "20:00:00"
+      },
+      {
+        "weekday": 4,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "20:00:00"
+      },
+      {
+        "weekday": 5,
+        "is_closed": false,
+        "opening_time": "10:30:00",
+        "last_order_time": "19:30:00",
+        "closing_time": "20:00:00"
+      },
+      {
+        "weekday": 6,
+        "is_closed": true,
+        "opening_time": null,
+        "last_order_time": null,
+        "closing_time": null
+      }
+    ]
+  }
+]
