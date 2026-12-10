@@ -1,309 +1,220 @@
 ﻿{% load static %}
-<!-- AIRXPRESS_EDVANCE_SPLASH_V1 -->
-<div id="edvanceSplash" data-session-key="airxpressEdvanceSplashShown-{{ splash_session_key|default:'customer' }}" aria-label="Welcome to AirXpress Eats" role="status">
-    <div class="splash-inner">
-        <img class="splash-edvance-logo"
-             src="{% static 'orders/images/edvance-tech-logo.png' %}"
-             alt="EdVance Tech">
-        <p class="splash-powered">SOFTWARE POWERED BY</p>
-        <h1 class="splash-edvance-title">EdVance Tech</h1>
-        <p class="splash-tagline">Technology for a Brighter Tomorrow</p>
-        <div class="splash-divider"></div>
-        <img class="splash-airxpress-logo"
-             src="{% static 'orders/images/Airxpress-logo.png' %}"
-             alt="AirXpress Eats">
-        <h2 class="splash-airxpress-title">AirXpress Eats</h2>
-        <p class="splash-loading">Food. Delivered. Simply.</p>
-        <div class="splash-progress"><span></span></div>
+
+<!-- AIRXPRESS_EDVANCE_SPLASH_V2 -->
+<div
+    id="edvanceSplash"
+    class="airxpress-chrome-splash"
+    data-session-key="airxpressEdvanceSplashShown-{{ splash_session_key|default:'customer' }}"
+    aria-label="AirXpress Eats loading screen"
+>
+    <div class="airxpress-splash-content">
+        <div class="airxpress-logo-wrap">
+            <div class="airxpress-chrome-sweep"></div>
+            <img
+                class="airxpress-chrome-logo"
+                src="{% static 'orders/images/airxpress-splash-chrome.png' %}"
+                alt="AirXpress Eats"
+            >
+        </div>
+
+        <div class="airxpress-brand-name">AIRXPRESS EATS</div>
+        <div class="airxpress-tagline">Food. Delivered. Simply.</div>
+
+        <div class="airxpress-loading-line">
+            <span></span>
+        </div>
+
+        <div class="airxpress-powered-by">
+            POWERED BY <strong>EdVance Tech</strong>
+        </div>
     </div>
 </div>
 
 <style>
-#edvanceSplash {
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: radial-gradient(ellipse at top, #183354 0%, #0b1422 45%, #05080e 100%);
-    color: #fff;
-    text-align: center;
-    opacity: 1;
-    visibility: visible;
-    transition: opacity .55s ease, visibility .55s ease;
-}
-#edvanceSplash.splash-hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-#edvanceSplash .splash-inner {
-    width: min(100%, 420px);
-    animation: edvanceSplashRise .7s ease both;
-}
-#edvanceSplash .splash-edvance-logo {
-    display: block;
-    width: min(190px, 55vw);
-    max-height: 130px;
-    object-fit: contain;
-    margin: 0 auto 18px;
-}
-#edvanceSplash .splash-powered {
-    color: #b9cce6;
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 5px;
-}
-#edvanceSplash .splash-edvance-title {
-    font-size: clamp(26px, 6vw, 36px);
-    font-weight: 800;
-    letter-spacing: .5px;
-}
-#edvanceSplash .splash-tagline {
-    color: #c7d4e5;
-    font-size: 13px;
-    margin-top: 4px;
-}
-#edvanceSplash .splash-divider {
-    width: 64px;
-    height: 2px;
-    margin: 25px auto;
-    background: linear-gradient(90deg, #5db6ff, #fff);
-    border-radius: 5px;
-}
-#edvanceSplash .splash-airxpress-logo {
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-    margin: 0 auto 8px;
-}
-#edvanceSplash .splash-airxpress-title {
-    font-size: clamp(25px, 6vw, 34px);
-    font-weight: 800;
-}
-#edvanceSplash .splash-loading {
-    color: #c7d4e5;
-    font-size: 13px;
-    margin-top: 7px;
-}
-#edvanceSplash .splash-progress {
-    width: 145px;
-    height: 3px;
-    margin: 25px auto 0;
-    background: rgba(255,255,255,.17);
-    border-radius: 10px;
-    overflow: hidden;
-}
-#edvanceSplash .splash-progress span {
-    display: block;
-    height: 100%;
-    width: 40%;
-    background: #76bdff;
-    border-radius: inherit;
-    animation: edvanceSplashProgress 1.8s ease-in-out forwards;
-}
-@keyframes edvanceSplashRise {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-@keyframes edvanceSplashProgress {
-    from { width: 0; }
-    to { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-    #edvanceSplash, #edvanceSplash .splash-inner {
-        animation: none;
-        transition: none;
+    .airxpress-chrome-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #000;
+        opacity: 1;
+        visibility: visible;
+        transition: opacity .65s ease, visibility .65s ease;
     }
-    #edvanceSplash .splash-progress span {
-        animation: none;
+
+    .airxpress-chrome-splash.is-leaving {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .airxpress-splash-content {
+        width: min(88vw, 520px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        animation: airxpressSplashEntrance .8s ease both;
+    }
+
+    .airxpress-logo-wrap {
+        position: relative;
+        width: min(76vw, 390px);
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border-radius: 50%;
+        animation: airxpressLogoGlow 2.8s ease-in-out infinite alternate;
+    }
+
+    .airxpress-chrome-logo {
+        display: block;
         width: 100%;
+        height: 100%;
+        object-fit: contain;
+        position: relative;
+        z-index: 1;
     }
-}
 
-/* EDVANCE_WAVE_STYLE_V1 */
-#edvanceSplash .splash-inner {
-    position: relative;
-    isolation: isolate;
-}
-
-#edvanceSplash .splash-inner::before,
-#edvanceSplash .splash-inner::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    left: 50%;
-    top: 17%;
-    width: min(330px, 85vw);
-    aspect-ratio: 1;
-    border: 1px solid rgba(123, 190, 255, .28);
-    border-radius: 44% 56% 62% 38% / 43% 42% 58% 57%;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(66, 143, 225, .16),
-        rgba(27, 73, 125, .06) 48%,
-        transparent 70%
-    );
-    transform: translate(-50%, -10%) scale(.72) rotate(0deg);
-    opacity: 0;
-    pointer-events: none;
-    animation: edvanceLogoWave 4.8s ease-in-out infinite;
-}
-
-#edvanceSplash .splash-inner::after {
-    animation-delay: .8s;
-    border-color: rgba(170, 216, 255, .18);
-}
-
-#edvanceSplash .splash-edvance-logo {
-    position: relative;
-    z-index: 1;
-    animation: edvanceLogoGlow 4.8s ease-in-out both;
-    filter: drop-shadow(0 0 0 rgba(91, 174, 255, 0));
-}
-
-#edvanceSplash .splash-powered,
-#edvanceSplash .splash-edvance-title,
-#edvanceSplash .splash-tagline {
-    animation: edvanceBrandFade 4.8s ease-in-out both;
-}
-
-#edvanceSplash .splash-powered {
-    animation-delay: .12s;
-}
-
-#edvanceSplash .splash-edvance-title {
-    animation-delay: .2s;
-}
-
-#edvanceSplash .splash-tagline {
-    animation-delay: .28s;
-}
-
-#edvanceSplash .splash-divider,
-#edvanceSplash .splash-airxpress-logo {
-    display: none;
-}
-
-#edvanceSplash .splash-airxpress-title {
-    margin-top: 26px;
-    opacity: 0;
-    animation: airxpressBrandFade 4.8s ease-in-out both;
-}
-
-#edvanceSplash .splash-loading {
-    opacity: 0;
-    animation: airxpressBrandFade 4.8s ease-in-out both;
-}
-
-#edvanceSplash .splash-progress {
-    opacity: .8;
-}
-
-@keyframes edvanceLogoWave {
-    0% {
-        opacity: 0;
-        transform: translate(-50%, -10%) scale(.72) rotate(0deg);
+    .airxpress-chrome-sweep {
+        position: absolute;
+        z-index: 2;
+        top: -30%;
+        left: -85%;
+        width: 45%;
+        height: 160%;
+        transform: rotate(25deg);
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.08),
+            rgba(255,255,255,.65),
+            rgba(255,255,255,.08),
+            transparent
+        );
+        filter: blur(5px);
+        animation: airxpressChromeSweep 2.6s ease-in-out .4s infinite;
+        pointer-events: none;
     }
-    25% { opacity: .8; }
-    65% { opacity: .35; }
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -10%) scale(1.18) rotate(18deg);
-    }
-}
 
-@keyframes edvanceLogoGlow {
-    0% {
-        opacity: 0;
-        transform: scale(.94);
-        filter: drop-shadow(0 0 0 rgba(91,174,255,0));
+    .airxpress-brand-name {
+        margin-top: 4px;
+        color: #e8e8e8;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: clamp(17px, 4vw, 23px);
+        font-weight: 700;
+        letter-spacing: .28em;
+        text-shadow: 0 0 14px rgba(255,255,255,.25);
     }
-    18% {
-        opacity: 1;
-        transform: scale(1);
-        filter: drop-shadow(0 0 18px rgba(91,174,255,.42));
-    }
-    65% {
-        opacity: 1;
-        filter: drop-shadow(0 0 10px rgba(91,174,255,.2));
-    }
-    82%, 100% {
-        opacity: 0;
-        filter: drop-shadow(0 0 0 rgba(91,174,255,0));
-    }
-}
 
-@keyframes edvanceBrandFade {
-    0%, 8% { opacity: 0; transform: translateY(8px); }
-    20%, 58% { opacity: 1; transform: translateY(0); }
-    78%, 100% { opacity: 0; transform: translateY(-5px); }
-}
-
-@keyframes airxpressBrandFade {
-    0%, 55% { opacity: 0; transform: translateY(8px); }
-    72%, 88% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(-4px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #edvanceSplash .splash-inner::before,
-    #edvanceSplash .splash-inner::after,
-    #edvanceSplash .splash-edvance-logo,
-    #edvanceSplash .splash-powered,
-    #edvanceSplash .splash-edvance-title,
-    #edvanceSplash .splash-tagline,
-    #edvanceSplash .splash-airxpress-title,
-    #edvanceSplash .splash-loading {
-        animation: none;
+    .airxpress-tagline {
+        margin-top: 12px;
+        color: #999;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        letter-spacing: .2em;
     }
-    #edvanceSplash .splash-edvance-logo,
-    #edvanceSplash .splash-powered,
-    #edvanceSplash .splash-edvance-title,
-    #edvanceSplash .splash-tagline {
-        opacity: 1;
-    }
-    #edvanceSplash .splash-airxpress-title,
-    #edvanceSplash .splash-loading {
-        opacity: 1;
-    }
-}
-/* END EDVANCE_WAVE_STYLE_V1 */
 
+    .airxpress-loading-line {
+        width: 110px;
+        height: 2px;
+        margin-top: 30px;
+        overflow: hidden;
+        background: #292929;
+    }
+
+    .airxpress-loading-line span {
+        display: block;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(90deg, #777, #fff, #777);
+        animation: airxpressLoading 1.2s ease-in-out infinite;
+    }
+
+    .airxpress-powered-by {
+        margin-top: 25px;
+        color: #686868;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9px;
+        letter-spacing: .2em;
+    }
+
+    .airxpress-powered-by strong {
+        color: #bcbcbc;
+        font-weight: 600;
+    }
+
+    @keyframes airxpressSplashEntrance {
+        from { opacity: 0; transform: translateY(12px) scale(.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes airxpressChromeSweep {
+        0% { left: -85%; }
+        75%, 100% { left: 145%; }
+    }
+
+    @keyframes airxpressLogoGlow {
+        from { filter: drop-shadow(0 0 5px rgba(190,190,190,.08)); }
+        to { filter: drop-shadow(0 0 19px rgba(220,220,220,.22)); }
+    }
+
+    @keyframes airxpressLoading {
+        0% { transform: translateX(-120%); }
+        100% { transform: translateX(300%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .airxpress-splash-content,
+        .airxpress-logo-wrap,
+        .airxpress-chrome-sweep,
+        .airxpress-loading-line span {
+            animation: none !important;
+        }
+    }
 </style>
 
 <script>
 (function () {
-    const splash = document.getElementById("edvanceSplash");
-    if (!splash) return;
+    function initialiseAirxpressSplash() {
+        const splash = document.getElementById("edvanceSplash");
+        if (!splash || splash.dataset.initialised === "true") return;
 
-    let alreadyShown = false;
-    try {
-        alreadyShown = sessionStorage.getItem(splash.dataset.sessionKey) === "1";
-    } catch (e) {
-        // If session storage is blocked, still show and dismiss the splash safely.
+        splash.dataset.initialised = "true";
+
+        const sessionKey = splash.getAttribute("data-session-key");
+
+        function dismissSplash() {
+            splash.classList.add("is-leaving");
+
+            window.setTimeout(function () {
+                if (splash && splash.parentNode) {
+                    splash.parentNode.removeChild(splash);
+                }
+            }, 650);
+        }
+
+        try {
+            if (sessionStorage.getItem(sessionKey) === "true") {
+                dismissSplash();
+                return;
+            }
+
+            sessionStorage.setItem(sessionKey, "true");
+        } catch (error) {
+            // Continue showing the splash if browser storage is unavailable.
+        }
+
+        window.setTimeout(dismissSplash, 3000);
     }
 
-    function dismissSplash() {
-        splash.classList.add("splash-hidden");
-        window.setTimeout(function () {
-            if (splash.parentNode) splash.parentNode.removeChild(splash);
-        }, 650);
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initialiseAirxpressSplash);
+    } else {
+        initialiseAirxpressSplash();
     }
-
-    if (alreadyShown) {
-        dismissSplash();
-        return;
-    }
-
-    try {
-        sessionStorage.setItem(splash.dataset.sessionKey, "1");
-    } catch (e) {}
-
-    window.setTimeout(dismissSplash, 5000);
 })();
 </script>
-<!-- END AIRXPRESS_EDVANCE_SPLASH_V1 -->
-
+<!-- END AIRXPRESS_EDVANCE_SPLASH_V2 -->

@@ -1901,26 +1901,165 @@ section:not(.hero) {
 /* END AIRXPRESS PARTNER SECTION REFINEMENT */
 
 </style>
+
+<!-- AIRXPRESS_CHROME_HERO_V1 -->
+<style>
+    /* Premium black and silver hero */
+    .hero {
+        background: #050505 !important;
+        background-image:
+            radial-gradient(ellipse at 75% 48%,
+                rgba(190,190,190,.10),
+                transparent 38%),
+            linear-gradient(115deg,
+                #000 0%,
+                #090909 52%,
+                #151515 100%) !important;
+        background-color: #050505 !important;
+    }
+
+    .hero::before,
+    .hero::after {
+        background-image: none !important;
+        content: none !important;
+    }
+
+    /* Silver metallic logo frame */
+    .logo-orbit {
+        background: radial-gradient(
+            circle,
+            rgba(220,220,220,.10),
+            rgba(100,100,100,.035) 48%,
+            transparent 72%
+        ) !important;
+        border: 1px solid rgba(220,220,220,.35) !important;
+        box-shadow:
+            0 0 22px rgba(210,210,210,.12),
+            0 0 65px rgba(210,210,210,.07),
+            inset 0 0 30px rgba(255,255,255,.035) !important;
+    }
+
+    .logo-orbit::before {
+        border: 1px solid rgba(220,220,220,.30) !important;
+        box-shadow: 0 0 22px rgba(220,220,220,.10) !important;
+    }
+
+    .logo-orbit::after {
+        border: 1px solid rgba(220,220,220,.16) !important;
+    }
+
+    .main-brand-logo {
+        width: 410px;
+        max-width: 92%;
+        height: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 0 22px rgba(220,220,220,.22)) !important;
+    }
+
+    .hero h1 span {
+        color: #c9c9c9 !important;
+    }
+
+    .hero-badge {
+        border-color: rgba(220,220,220,.55) !important;
+    }
+
+    .hero-actions a:first-child {
+        background: linear-gradient(135deg,#f0f0f0,#858585) !important;
+        border-color: #c5c5c5 !important;
+        color: #111 !important;
+        box-shadow: 0 8px 28px rgba(220,220,220,.13) !important;
+    }
+
+    @media (max-width: 650px) {
+        .hero {
+            background: #050505 !important;
+            background-image:
+                radial-gradient(ellipse at center,
+                    rgba(190,190,190,.10),
+                    transparent 65%) !important;
+        }
+
+        .hero::before,
+        .hero::after {
+            background-image: none !important;
+            content: none !important;
+        }
+
+        .logo-orbit {
+            border-color: rgba(220,220,220,.30) !important;
+        }
+    }
+</style>
+<!-- END AIRXPRESS_CHROME_HERO_V1 -->
+
+<!-- AIRXPRESS_LOGO_BLEND_V1 -->
+<style>
+    .hero .logo-orbit {
+        background: radial-gradient(
+            circle,
+            rgba(210,210,210,.055) 0%,
+            rgba(120,120,120,.025) 48%,
+            transparent 72%
+        ) !important;
+        border-color: rgba(220,220,220,.20) !important;
+        box-shadow:
+            0 0 30px rgba(220,220,220,.07),
+            inset 0 0 25px rgba(255,255,255,.025) !important;
+    }
+
+    .hero .main-brand-logo {
+        mix-blend-mode: screen !important;
+        background: transparent !important;
+        filter: drop-shadow(0 0 20px rgba(220,220,220,.20)) !important;
+        transform: scale(1.06);
+    }
+
+    .hero .main-brand-logo:hover {
+        transform: scale(1.09);
+    }
+
+    .hero .logo-orbit::before {
+        border-color: rgba(220,220,220,.22) !important;
+        box-shadow: 0 0 15px rgba(220,220,220,.06) !important;
+    }
+
+    .hero .logo-orbit::after {
+        border-color: rgba(220,220,220,.10) !important;
+    }
+</style>
+<!-- END AIRXPRESS_LOGO_BLEND_V1 -->
+
+<style>
+/* TRANSPARENT CHROME HERO LOGO */
+.hero .main-brand-logo {
+    mix-blend-mode: normal !important;
+    background: transparent !important;
+    filter: drop-shadow(0 0 22px rgba(220,220,220,.22)) !important;
+}
+</style>
+
 </head>
 
 <body>
 
-<!-- AIRXPRESS_EDVANCE_SPLASH_V1 -->
-<div id="edvanceSplash" aria-label="Welcome to AirXpress Eats" role="status">
+<!-- AIRXPRESS_EDVANCE_SPLASH_V2 -->
+<div id="edvanceSplash" role="status" aria-label="Welcome to AirXpress Eats">
     <div class="splash-inner">
-        <img class="splash-edvance-logo"
-             src="{% static 'orders/images/edvance-tech-logo.png' %}"
-             alt="EdVance Tech">
-        <p class="splash-powered">SOFTWARE POWERED BY</p>
-        <h1 class="splash-edvance-title">EdVance Tech</h1>
-        <p class="splash-tagline">Technology for a Brighter Tomorrow</p>
-        <div class="splash-divider"></div>
-        <img class="splash-airxpress-logo"
-             src="{% static 'orders/images/Airxpress-logo.png' %}"
-             alt="AirXpress Eats">
-        <h2 class="splash-airxpress-title">AirXpress Eats</h2>
+        <div class="splash-logo-wrap">
+            <img
+                class="splash-chrome-logo"
+                src="{% static 'orders/images/airxpress-splash-chrome.png' %}"
+                alt="AirXpress Eats">
+            <div class="splash-chrome-sweep"></div>
+        </div>
+
+        <h1 class="splash-airxpress-title">AIRXPRESS EATS</h1>
         <p class="splash-loading">Food. Delivered. Simply.</p>
+
         <div class="splash-progress"><span></span></div>
+
+        <p class="splash-powered">POWERED BY <strong>EdVance Tech</strong></p>
     </div>
 </div>
 
@@ -1933,251 +2072,137 @@ section:not(.hero) {
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: radial-gradient(ellipse at top, #183354 0%, #0b1422 45%, #05080e 100%);
+    background: #000;
     color: #fff;
     text-align: center;
     opacity: 1;
     visibility: visible;
-    transition: opacity .55s ease, visibility .55s ease;
+    transition: opacity .65s ease, visibility .65s ease;
 }
+
 #edvanceSplash.splash-hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
+
 #edvanceSplash .splash-inner {
-    width: min(100%, 420px);
-    animation: edvanceSplashRise .7s ease both;
-}
-#edvanceSplash .splash-edvance-logo {
-    display: block;
-    width: min(190px, 55vw);
-    max-height: 130px;
-    object-fit: contain;
-    margin: 0 auto 18px;
-}
-#edvanceSplash .splash-powered {
-    color: #b9cce6;
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 5px;
-}
-#edvanceSplash .splash-edvance-title {
-    font-size: clamp(26px, 6vw, 36px);
-    font-weight: 800;
-    letter-spacing: .5px;
-}
-#edvanceSplash .splash-tagline {
-    color: #c7d4e5;
-    font-size: 13px;
-    margin-top: 4px;
-}
-#edvanceSplash .splash-divider {
-    width: 64px;
-    height: 2px;
-    margin: 25px auto;
-    background: linear-gradient(90deg, #5db6ff, #fff);
-    border-radius: 5px;
-}
-#edvanceSplash .splash-airxpress-logo {
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-    margin: 0 auto 8px;
-}
-#edvanceSplash .splash-airxpress-title {
-    font-size: clamp(25px, 6vw, 34px);
-    font-weight: 800;
-}
-#edvanceSplash .splash-loading {
-    color: #c7d4e5;
-    font-size: 13px;
-    margin-top: 7px;
-}
-#edvanceSplash .splash-progress {
-    width: 145px;
-    height: 3px;
-    margin: 25px auto 0;
-    background: rgba(255,255,255,.17);
-    border-radius: 10px;
-    overflow: hidden;
-}
-#edvanceSplash .splash-progress span {
-    display: block;
-    height: 100%;
-    width: 40%;
-    background: #76bdff;
-    border-radius: inherit;
-    animation: edvanceSplashProgress 1.8s ease-in-out forwards;
-}
-@keyframes edvanceSplashRise {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-@keyframes edvanceSplashProgress {
-    from { width: 0; }
-    to { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-    #edvanceSplash, #edvanceSplash .splash-inner {
-        animation: none;
-        transition: none;
-    }
-    #edvanceSplash .splash-progress span {
-        animation: none;
-        width: 100%;
-    }
+    width: min(100%, 460px);
+    animation: chromeSplashEntrance .8s ease both;
 }
 
-/* EDVANCE_WAVE_STYLE_V1 */
-#edvanceSplash .splash-inner {
+#edvanceSplash .splash-logo-wrap {
     position: relative;
-    isolation: isolate;
+    width: min(76vw, 360px);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 50%;
+    animation: chromeLogoGlow 2.8s ease-in-out infinite alternate;
 }
 
-#edvanceSplash .splash-inner::before,
-#edvanceSplash .splash-inner::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    left: 50%;
-    top: 17%;
-    width: min(330px, 85vw);
-    aspect-ratio: 1;
-    border: 1px solid rgba(123, 190, 255, .28);
-    border-radius: 44% 56% 62% 38% / 43% 42% 58% 57%;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(66, 143, 225, .16),
-        rgba(27, 73, 125, .06) 48%,
-        transparent 70%
-    );
-    transform: translate(-50%, -10%) scale(.72) rotate(0deg);
-    opacity: 0;
-    pointer-events: none;
-    animation: edvanceLogoWave 4.8s ease-in-out infinite;
-}
-
-#edvanceSplash .splash-inner::after {
-    animation-delay: .8s;
-    border-color: rgba(170, 216, 255, .18);
-}
-
-#edvanceSplash .splash-edvance-logo {
+#edvanceSplash .splash-chrome-logo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
     position: relative;
     z-index: 1;
-    animation: edvanceLogoGlow 4.8s ease-in-out both;
-    filter: drop-shadow(0 0 0 rgba(91, 174, 255, 0));
 }
 
-#edvanceSplash .splash-powered,
-#edvanceSplash .splash-edvance-title,
-#edvanceSplash .splash-tagline {
-    animation: edvanceBrandFade 4.8s ease-in-out both;
-}
-
-#edvanceSplash .splash-powered {
-    animation-delay: .12s;
-}
-
-#edvanceSplash .splash-edvance-title {
-    animation-delay: .2s;
-}
-
-#edvanceSplash .splash-tagline {
-    animation-delay: .28s;
-}
-
-#edvanceSplash .splash-divider,
-#edvanceSplash .splash-airxpress-logo {
-    display: none;
+#edvanceSplash .splash-chrome-sweep {
+    position: absolute;
+    z-index: 2;
+    top: -30%;
+    left: -85%;
+    width: 45%;
+    height: 160%;
+    transform: rotate(25deg);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.08),
+        rgba(255,255,255,.7),
+        rgba(255,255,255,.08),
+        transparent
+    );
+    filter: blur(5px);
+    animation: chromeLightSweep 2.6s ease-in-out .4s infinite;
+    pointer-events: none;
 }
 
 #edvanceSplash .splash-airxpress-title {
-    margin-top: 26px;
-    opacity: 0;
-    animation: airxpressBrandFade 4.8s ease-in-out both;
+    margin-top: 8px;
+    color: #eee;
+    font-size: clamp(17px, 4vw, 23px);
+    font-weight: 700;
+    letter-spacing: .28em;
+    text-shadow: 0 0 14px rgba(255,255,255,.25);
 }
 
 #edvanceSplash .splash-loading {
-    opacity: 0;
-    animation: airxpressBrandFade 4.8s ease-in-out both;
+    color: #999;
+    font-size: 12px;
+    letter-spacing: .2em;
+    margin-top: 12px;
 }
 
 #edvanceSplash .splash-progress {
-    opacity: .8;
+    width: 110px;
+    height: 2px;
+    margin: 30px auto 0;
+    background: #292929;
+    overflow: hidden;
 }
 
-@keyframes edvanceLogoWave {
-    0% {
-        opacity: 0;
-        transform: translate(-50%, -10%) scale(.72) rotate(0deg);
-    }
-    25% { opacity: .8; }
-    65% { opacity: .35; }
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -10%) scale(1.18) rotate(18deg);
-    }
+#edvanceSplash .splash-progress span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, #777, #fff, #777);
+    animation: chromeProgress 1.2s ease-in-out infinite;
 }
 
-@keyframes edvanceLogoGlow {
-    0% {
-        opacity: 0;
-        transform: scale(.94);
-        filter: drop-shadow(0 0 0 rgba(91,174,255,0));
-    }
-    18% {
-        opacity: 1;
-        transform: scale(1);
-        filter: drop-shadow(0 0 18px rgba(91,174,255,.42));
-    }
-    65% {
-        opacity: 1;
-        filter: drop-shadow(0 0 10px rgba(91,174,255,.2));
-    }
-    82%, 100% {
-        opacity: 0;
-        filter: drop-shadow(0 0 0 rgba(91,174,255,0));
-    }
+#edvanceSplash .splash-powered {
+    margin-top: 25px;
+    color: #686868;
+    font-size: 9px;
+    letter-spacing: .2em;
 }
 
-@keyframes edvanceBrandFade {
-    0%, 8% { opacity: 0; transform: translateY(8px); }
-    20%, 58% { opacity: 1; transform: translateY(0); }
-    78%, 100% { opacity: 0; transform: translateY(-5px); }
+#edvanceSplash .splash-powered strong {
+    color: #bcbcbc;
+    font-weight: 600;
 }
 
-@keyframes airxpressBrandFade {
-    0%, 55% { opacity: 0; transform: translateY(8px); }
-    72%, 88% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(-4px); }
+@keyframes chromeSplashEntrance {
+    from { opacity: 0; transform: translateY(12px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes chromeLightSweep {
+    0% { left: -85%; }
+    75%, 100% { left: 145%; }
+}
+
+@keyframes chromeLogoGlow {
+    from { filter: drop-shadow(0 0 5px rgba(190,190,190,.08)); }
+    to { filter: drop-shadow(0 0 19px rgba(220,220,220,.22)); }
+}
+
+@keyframes chromeProgress {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(300%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #edvanceSplash .splash-inner::before,
-    #edvanceSplash .splash-inner::after,
-    #edvanceSplash .splash-edvance-logo,
-    #edvanceSplash .splash-powered,
-    #edvanceSplash .splash-edvance-title,
-    #edvanceSplash .splash-tagline,
-    #edvanceSplash .splash-airxpress-title,
-    #edvanceSplash .splash-loading {
-        animation: none;
-    }
-    #edvanceSplash .splash-edvance-logo,
-    #edvanceSplash .splash-powered,
-    #edvanceSplash .splash-edvance-title,
-    #edvanceSplash .splash-tagline {
-        opacity: 1;
-    }
-    #edvanceSplash .splash-airxpress-title,
-    #edvanceSplash .splash-loading {
-        opacity: 1;
+    #edvanceSplash .splash-inner,
+    #edvanceSplash .splash-logo-wrap,
+    #edvanceSplash .splash-chrome-sweep,
+    #edvanceSplash .splash-progress span {
+        animation: none !important;
     }
 }
-/* END EDVANCE_WAVE_STYLE_V1 */
-
 </style>
 
 <script>
@@ -2185,33 +2210,33 @@ section:not(.hero) {
     const splash = document.getElementById("edvanceSplash");
     if (!splash) return;
 
-    let alreadyShown = false;
-    try {
-        alreadyShown = sessionStorage.getItem("airxpressEdvanceSplashShown") === "1";
-    } catch (e) {
-        // If session storage is blocked, still show and dismiss the splash safely.
-    }
+    const sessionKey = "airxpressChromeSplashShown";
 
     function dismissSplash() {
         splash.classList.add("splash-hidden");
+
         window.setTimeout(function () {
-            if (splash.parentNode) splash.parentNode.removeChild(splash);
+            if (splash.parentNode) {
+                splash.parentNode.removeChild(splash);
+            }
         }, 650);
     }
 
-    if (alreadyShown) {
-        dismissSplash();
-        return;
+    try {
+        if (sessionStorage.getItem(sessionKey) === "1") {
+            dismissSplash();
+            return;
+        }
+
+        sessionStorage.setItem(sessionKey, "1");
+    } catch (error) {
+        // Continue if browser storage is unavailable.
     }
 
-    try {
-        sessionStorage.setItem("airxpressEdvanceSplashShown", "1");
-    } catch (e) {}
-
-    window.setTimeout(dismissSplash, 5000);
+    window.setTimeout(dismissSplash, 3000);
 })();
 </script>
-<!-- END AIRXPRESS_EDVANCE_SPLASH_V1 -->
+<!-- END AIRXPRESS_EDVANCE_SPLASH_V2 -->
 
 
 <!-- ==============================
@@ -2381,7 +2406,7 @@ section:not(.hero) {
 
                 <img
                     class="main-brand-logo"
-                    src="{% static 'orders/images/Airxpress-main-logo.png' %}"
+                    src="{% static 'orders/images/airxpress-splash-transparent.png' %}"
                     alt="AirXpress Eats">
 
             </div>
@@ -3467,6 +3492,11 @@ section:not(.hero) {
     }
 }
 </style>
+
+
+
+
+
 
 
 
